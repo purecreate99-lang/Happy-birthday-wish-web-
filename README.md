@@ -1,8 +1,8 @@
 # Birthday website for a friend 💛
 
-1. `.env` file kholo aur naam, messages, letter, reasons badlo.
-2. (Optional) apni photo `public/photo.jpg` aur song `public/music.mp3` mein daalo, aur `.env` mein `VITE_PHOTO="/photo.jpg"` / `VITE_MUSIC="/music.mp3"` likho.
-3. `npm install` then `npm run dev` (test) ya `npm run build` (final).
-4. `dist/` folder ko Netlify pe drag-and-drop kar do. Ya Netlify mein repo connect karke Environment variables mein same VITE_ values daalo.
+1. Open `.env` and change the name, messages, letter and reasons.
+2. (Optional) Put your photo in `public/photo.jpg` and a song in `public/music.mp3`, then set `VITE_PHOTO="/photo.jpg"` and `VITE_MUSIC="/music.mp3"` in `.env`.
+3. `npm install`, then `npm run dev` (to test) or `npm run build` (final).
+4. Drag-and-drop the `dist/` folder onto Netlify.
 
-Note: .env ki values build ke time site mein bake hoti hain, isliye .env badalne ke baad dobara build karna padega.
+Note: `.env` values are baked in at build time, so rebuild after every change.
