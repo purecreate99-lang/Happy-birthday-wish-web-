@@ -69,7 +69,7 @@ function balloons(el) {
   const words = split(E.VITE_BALLOON_WORDS).slice(0, 4);
   const cols = ['#8fd3ff', '#ff9ec7', '#9be8a8', '#c3a6ff'];
   const pos = [[8, 20], [60, 10], [14, 55], [62, 50]];
-  html(el, `<small class="sub" style="color:#c06;font-style:italic">${name} ke liye ek pyara reminder</small>
+  html(el, `<small class="sub" style="color:#c06;font-style:italic">${name} &#39;s gentle reminder</small>
   <h2>${E.VITE_BALLOON_TITLE || 'Pop the Balloons'}</h2><p class="sub">${E.VITE_BALLOON_SUB || ''}</p>
   <div class="sky"></div><button class="btn" id="c" hidden>Continue</button>`);
   const sky = $('.sky'); let left = words.length; const out = [];
@@ -99,7 +99,7 @@ function wish(el) {
     <g class="flame"><path d="M110 14c9 10 10 18 0 24-10-6-9-14 0-24z" fill="#ffb300"/><path d="M110 22c4 5 5 9 0 12-5-3-4-7 0-12z" fill="#fff59d"/></g>
     <g class="smoke" opacity=".6"><path d="M110 34c-6-8 6-12 0-22" stroke="#999" fill="none" stroke-width="3"/></g>
   </svg>
-  <button class="btn" id="blow">Candle bujhao 🎂</button><button class="btn" id="c" hidden>Continue</button>`);
+  <button class="btn" id="blow">Blow out the candle 🎂</button><button class="btn" id="c" hidden>Continue</button>`);
   $('#blow').onclick = () => { $('#cake').classList.add('out'); confetti(160); $('#blow').hidden = true; $('#c').hidden = false; };
   $('#c').onclick = next;
 }
@@ -108,9 +108,9 @@ function wish(el) {
 function reasons(el) {
   const list = [1, 2, 3, 4].map((i) => split(E['VITE_REASON_' + i])).filter((x) => x[0]);
   const icons = ['🤍', '✨', '😊', '⭐'];
-  html(el, `<h2>${name}, jo meri life mein rang bharta hai 🌷</h2><p class="sub">Har button ek wajah hai ki ${name} mere liye itna special hai</p>
+  html(el, `<h2>${name}, who brings color to my world 🌷</h2><p class="sub">Each button is a reason why ${name} is so special to me</p>
   <div class="icons">${list.map((_, i) => `<button class="ic" data-i="${i}">${icons[i]}</button>`).join('')}</div>
-  <div id="box"><p class="hint">✨ Upar ke icons pe tap karo ✨</p></div><div class="bouquet">💐</div><button class="btn" id="c" hidden style="margin-top:14px">Continue</button>`);
+  <div id="box"><p class="hint">✨ Tap the icons above to reveal why you matter ✨</p></div><div class="bouquet">💐</div><button class="btn" id="c" hidden style="margin-top:14px">Continue</button>`);
   const seen = new Set();
   el.querySelectorAll('.ic').forEach((b) => (b.onclick = () => {
     el.querySelectorAll('.ic').forEach((x) => x.classList.remove('on')); b.classList.add('on');
@@ -123,10 +123,10 @@ function reasons(el) {
 
 /* ---------- 5 letter ---------- */
 function letter(el) {
-  html(el, `<h2>${E.VITE_LETTER_TITLE || 'Ek chitthi...'}</h2><div class="env" id="env"><i>💌</i></div><p class="hint" id="h">Kholne ke liye tap karo</p>`);
+  html(el, `<h2>${E.VITE_LETTER_TITLE || 'A letter for you...'}</h2><div class="env" id="env"><i>💌</i></div><p class="hint" id="h">Tap to open</p>`);
   $('#env').onclick = () => {
     const text = nl(E.VITE_LETTER);
-    html(el, `<h2>${E.VITE_LETTER_TITLE || 'Ek chitthi...'}</h2><div class="letter" id="l"></div><button class="btn" id="c" hidden>Continue</button>`);
+    html(el, `<h2>${E.VITE_LETTER_TITLE || 'A letter for you...'}</h2><div class="letter" id="l"></div><button class="btn" id="c" hidden>Continue</button>`);
     confetti(70);
     const l = $('#l'); let i = 0;
     const t = setInterval(() => { l.textContent = text.slice(0, ++i); l.scrollIntoView({ block: 'end' }); if (i >= text.length) { clearInterval(t); $('#c').hidden = false; } }, 28);
