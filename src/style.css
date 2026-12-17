@@ -1,0 +1,53 @@
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--pink:#e91e72;--soft:#fff0f5;--ink:#7a2a50}
+html,body{height:100%}
+body{font-family:'Poppins',sans-serif;color:var(--ink);background:linear-gradient(160deg,#fff5f8,#ffd9e8 60%,#ffc4dc);overflow:hidden}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+#app{height:100dvh;position:relative}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:56px 20px 28px;text-align:center;animation:in .6s ease both;overflow-y:auto}
+@keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+h1,h2{font-family:'Dancing Script',cursive;color:var(--pink);line-height:1.15}
+h1{font-size:2.6rem}h2{font-size:2rem}
+.sub{font-size:.9rem;opacity:.8;margin-top:8px;max-width:320px}
+.btn{border:0;background:linear-gradient(135deg,#ff4f9a,#e91e72);color:#fff;font:600 1rem 'Poppins';padding:14px 38px;border-radius:40px;box-shadow:0 8px 20px #e91e7255;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.95)}
+.btn.ghost{background:#fff;color:var(--pink);box-shadow:0 6px 16px #0001}
+.btn[hidden]{display:none}
+#sound,#back{position:fixed;top:14px;z-index:60;width:40px;height:40px;border-radius:50%;border:0;background:#c2185b;color:#fff;font-size:1.1rem;cursor:pointer}
+#sound{right:14px}#back{left:14px;background:#ffe3ee;color:var(--pink)}
+.hero{width:min(300px,80vw);aspect-ratio:1;margin:18px 0;border-radius:24px;background:#fff8fb;box-shadow:0 10px 30px #e91e7222;display:grid;place-items:center;font-size:5rem;overflow:hidden;position:relative}
+.hero img{width:100%;height:100%;object-fit:cover}
+.hero .emo{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(4deg)}}
+.row{display:flex;gap:18px;margin-top:auto;padding-top:20px;width:100%;justify-content:center;position:relative;min-height:70px}
+#no{position:relative}
+/* balloons */
+.sky{position:relative;flex:1;width:100%;max-width:380px}
+.balloon{position:absolute;width:74px;height:92px;border-radius:50% 50% 48% 48%;cursor:pointer;animation:float 3s ease-in-out infinite;box-shadow:inset -8px -8px 16px #0001,inset 6px 6px 12px #fff8}
+.balloon::after{content:'';position:absolute;left:50%;top:100%;width:1.5px;height:50px;background:#0003}
+@keyframes float{50%{transform:translateY(-14px)}}
+.pop{position:absolute;font-family:'Dancing Script',cursive;font-size:1.9rem;color:var(--pink);animation:pop .8s ease both;white-space:nowrap}
+@keyframes pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+/* cake */
+.cake{width:220px;margin:20px 0}
+.flame{transform-origin:110px 40px;animation:fl .25s ease-in-out infinite alternate}
+@keyframes fl{to{transform:scale(1.15,.9) rotate(3deg)}}
+.out .flame{display:none}
+.smoke{display:none}.out .smoke{display:block;animation:sm 1.6s ease forwards}
+@keyframes sm{to{opacity:0;transform:translateY(-30px)}}
+/* reasons */
+.icons{display:flex;gap:14px;margin:22px 0 10px}
+.ic{width:54px;height:54px;border-radius:50%;border:0;background:#fff;font-size:1.4rem;box-shadow:0 6px 14px #0001;cursor:pointer;transition:.2s}
+.ic.on{background:var(--pink);transform:scale(1.15)}
+.card{background:#fffdfd;border-radius:18px;padding:18px 20px;max-width:320px;box-shadow:0 10px 26px #e91e7230;margin-top:14px;animation:in .4s both}
+.card b{font-family:'Dancing Script';font-size:1.5rem;color:var(--pink);display:block;margin-bottom:6px}
+.card p{font-size:.92rem;line-height:1.55}
+.hint{margin-top:26px;color:#c06;opacity:.8;font-size:.9rem}
+.bouquet{font-size:6rem;margin-top:auto;filter:drop-shadow(0 8px 10px #0002)}
+/* envelope */
+.env{width:230px;height:150px;background:linear-gradient(#ffd1e3,#ffb8d3);border-radius:10px;position:relative;margin:40px 0 14px;cursor:pointer;box-shadow:0 12px 26px #e91e7230}
+.env::before{content:'';position:absolute;inset:0;clip-path:polygon(0 0,50% 58%,100% 0);background:#ffc2da;border-radius:10px 10px 0 0}
+.env i{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font-style:normal;font-size:1.6rem;background:#fff;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;animation:bob 1.6s infinite}
+.letter{background:#fff;border-radius:16px;padding:22px 20px;width:100%;max-width:360px;text-align:left;font-size:.95rem;line-height:1.7;box-shadow:0 10px 30px #e91e7225;margin:18px 0;white-space:pre-wrap;min-height:200px}
+.gift{font-size:5.5rem;margin-top:40px;cursor:pointer;animation:bob 1.4s infinite}
+.final-msg{max-width:320px;margin:8px 0 18px;font-size:.95rem;line-height:1.6}
